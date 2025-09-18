@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Click Display</title>
+    <link rel="stylesheet" href="../static/css/display.css">
+</head>
+<body>
+    <div id="display-container">
+        <!-- Main photo display area -->
+        <div id="photo-display" class="hidden">
+            <div id="photo-frame">
+                <img id="displayed-photo" src="" alt="Captured Photo">
+                <div id="photo-overlay">
+                    <div id="surprise-message">
+                        <h1>We Spotted You! 📸</h1>
+                        <p>Here's your amazing moment!</p>
+                    </div>
+                    <div id="photo-info">
+                        <div id="quality-badge"></div>
+                        <div id="timestamp"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fallback content area -->
+        <div id="fallback-display" class="active">
+            <div id="brand-content">
+                <div id="logo-container">
+                    <div id="animated-logo">
+                        <h1>Magic Click</h1>
+                        <p>Creating Magical Moments</p>
+                    </div>
+                </div>
+                <div id="welcome-message">
+                    <h2>Step into the magic zone...</h2>
+                    <p>Your perfect moment awaits!</p>
+                </div>
+                <div id="animated-elements">
+                    <div class="floating-element" style="--delay: 0s">✨</div>
+                    <div class="floating-element" style="--delay: 1s">📸</div>
+                    <div class="floating-element" style="--delay: 2s">🌟</div>
+                    <div class="floating-element" style="--delay: 3s">💫</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading animation -->
+        <div id="loading-display" class="hidden">
+            <div id="loading-animation">
+                <div class="spinner"></div>
+                <p>Recognizing your amazing face...</p>
+            </div>
+        </div>
+
+        <!-- Theme selector (hidden by default) -->
+        <div id="theme-selector" class="hidden">
+            <button class="theme-btn" data-theme="default">Default</button>
+            <button class="theme-btn" data-theme="party">Party</button>
+            <button class="theme-btn" data-theme="elegant">Elegant</button>
+            <button class="theme-btn" data-theme="fun">Fun</button>
+        </div>
+
+        <!-- Status indicator -->
+        <div id="status-indicator">
+            <div id="connection-status" class="connected">●</div>
+        </div>
+    </div>
+
+    <!-- Audio elements for sound effects -->
+    <audio id="photo-sound" preload="auto">
+        <source src="../static/audio/camera-click.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="success-sound" preload="auto">
+        <source src="../static/audio/success.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="../static/js/display.js"></script>
+</body>
+</html>

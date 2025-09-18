@@ -1,0 +1,389 @@
+/* Magic Click Display Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    height: 100vh;
+    cursor: none; /* Hide cursor for kiosk mode */
+}
+
+#display-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Photo Display Styles */
+#photo-display {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 100;
+}
+
+#photo-frame {
+    position: relative;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0);
+    animation: photoAppear 0.8s ease-out forwards;
+}
+
+#displayed-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+}
+
+#photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(0, 0, 0, 0.5) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    color: white;
+}
+
+#surprise-message {
+    text-align: center;
+    animation: messageSlideDown 1s ease-out 0.5s both;
+}
+
+#surprise-message h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#surprise-message p {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+#photo-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    animation: infoSlideUp 1s ease-out 0.8s both;
+}
+
+#quality-badge {
+    background: rgba(76, 175, 80, 0.9);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+#timestamp {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Fallback Display Styles */
+#fallback-display {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#brand-content {
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+#logo-container {
+    margin-bottom: 50px;
+}
+
+#animated-logo h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+#animated-logo p {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#welcome-message h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    animation: welcomePulse 4s ease-in-out infinite;
+}
+
+#welcome-message p {
+    font-size: 1.3rem;
+    opacity: 0.8;
+}
+
+/* Animated Elements */
+#animated-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-element {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay);
+    opacity: 0.7;
+}
+
+.floating-element:nth-child(1) { top: 20%; left: 10%; }
+.floating-element:nth-child(2) { top: 30%; right: 15%; }
+.floating-element:nth-child(3) { bottom: 25%; left: 20%; }
+.floating-element:nth-child(4) { bottom: 35%; right: 10%; }
+
+/* Loading Display */
+#loading-display {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    z-index: 50;
+}
+
+#loading-animation {
+    text-align: center;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+/* Theme Selector */
+#theme-selector {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+
+.theme-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.theme-btn.active {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Status Indicator */
+#status-indicator {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 200;
+}
+
+#connection-status {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+}
+
+#connection-status.connected {
+    color: #4CAF50;
+}
+
+#connection-status.disconnected {
+    color: #F44336;
+    animation: blink 1s infinite;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: flex !important;
+}
+
+/* Animations */
+@keyframes photoAppear {
+    0% {
+        transform: scale(0) rotate(10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(-2deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes messageSlideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes infoSlideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes logoGlow {
+    from {
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    }
+    to {
+        text-shadow: 3px 3px 20px rgba(255, 255, 255, 0.3);
+    }
+}
+
+@keyframes welcomePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-20px) rotate(120deg);
+    }
+    66% {
+        transform: translateY(10px) rotate(240deg);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+/* Theme Variations */
+body.theme-party {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+}
+
+body.theme-elegant {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+body.theme-fun {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #surprise-message h1 {
+        font-size: 2rem;
+    }
+    
+    #surprise-message p {
+        font-size: 1.2rem;
+    }
+    
+    #animated-logo h1 {
+        font-size: 3rem;
+    }
+    
+    #welcome-message h2 {
+        font-size: 2rem;
+    }
+}

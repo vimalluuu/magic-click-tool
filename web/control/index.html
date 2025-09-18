@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Click Control Panel</title>
+    <link rel="stylesheet" href="../static/css/control.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="control-container">
+        <!-- Header -->
+        <header id="control-header">
+            <div class="header-content">
+                <h1><i class="fas fa-camera"></i> Magic Click Control Panel</h1>
+                <div class="header-status">
+                    <div id="system-status" class="status-indicator">
+                        <span class="status-dot offline"></span>
+                        <span class="status-text">System Offline</span>
+                    </div>
+                    <div id="session-info">
+                        <span id="current-session">No Active Session</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="control-main">
+            <!-- Session Control Panel -->
+            <section class="control-section">
+                <h2><i class="fas fa-play-circle"></i> Session Control</h2>
+                <div class="session-controls">
+                    <button id="start-session-btn" class="btn btn-success">
+                        <i class="fas fa-play"></i> Start Session
+                    </button>
+                    <button id="stop-session-btn" class="btn btn-danger" disabled>
+                        <i class="fas fa-stop"></i> Stop Session
+                    </button>
+                    <button id="reset-session-btn" class="btn btn-warning" disabled>
+                        <i class="fas fa-refresh"></i> Reset Session
+                    </button>
+                    <button id="clear-data-btn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear All Data
+                    </button>
+                </div>
+                <div class="session-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="photos-captured">0</div>
+                        <div class="stat-label">Photos Captured</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="faces-recognized">0</div>
+                        <div class="stat-label">Faces Recognized</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="displays-triggered">0</div>
+                        <div class="stat-label">Displays Triggered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="session-duration">00:00:00</div>
+                        <div class="stat-label">Session Duration</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Camera Previews -->
+            <section class="control-section">
+                <h2><i class="fas fa-video"></i> Camera Previews</h2>
+                <div class="camera-previews">
+                    <div class="camera-preview">
+                        <h3>Camera A (Capture)</h3>
+                        <div class="preview-container">
+                            <canvas id="camera-a-preview" width="320" height="240"></canvas>
+                            <div class="preview-overlay">
+                                <div class="camera-status" id="camera-a-status">
+                                    <span class="status-dot offline"></span>
+                                    <span>Offline</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-sm btn-primary" id="camera-a-settings">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+                    <div class="camera-preview">
+                        <h3>Camera B (Recognition)</h3>
+                        <div class="preview-container">
+                            <canvas id="camera-b-preview" width="320" height="240"></canvas>
+                            <div class="preview-overlay">
+                                <div class="camera-status" id="camera-b-status">
+                                    <span class="status-dot offline"></span>
+                                    <span>Offline</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-sm btn-primary" id="camera-b-settings">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Display Control -->
+            <section class="control-section">
+                <h2><i class="fas fa-desktop"></i> Display Control</h2>
+                <div class="display-controls">
+                    <div class="control-group">
+                        <label for="theme-select">Display Theme:</label>
+                        <select id="theme-select" class="form-control">
+                            <option value="default">Default</option>
+                            <option value="party">Party</option>
+                            <option value="elegant">Elegant</option>
+                            <option value="fun">Fun</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="display-duration">Display Duration (seconds):</label>
+                        <input type="number" id="display-duration" class="form-control" value="5" min="1" max="30">
+                    </div>
+                    <div class="control-group">
+                        <button id="test-display-btn" class="btn btn-info">
+                            <i class="fas fa-test-tube"></i> Test Display
+                        </button>
+                        <button id="show-fallback-btn" class="btn btn-secondary">
+                            <i class="fas fa-image"></i> Show Fallback
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Captured Photos Gallery -->
+            <section class="control-section">
+                <h2><i class="fas fa-images"></i> Captured Photos</h2>
+                <div class="gallery-controls">
+                    <button id="refresh-gallery-btn" class="btn btn-primary">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                    <button id="download-all-btn" class="btn btn-success">
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                    <div class="gallery-filter">
+                        <label for="quality-filter">Filter by Quality:</label>
+                        <select id="quality-filter" class="form-control">
+                            <option value="all">All Photos</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="photos-gallery" class="photos-gallery">
+                    <div class="no-photos">
+                        <i class="fas fa-camera"></i>
+                        <p>No photos captured yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Settings -->
+            <section class="control-section">
+                <h2><i class="fas fa-cogs"></i> System Settings</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h4>Face Recognition</h4>
+                        <div class="setting-item">
+                            <label for="recognition-threshold">Recognition Threshold:</label>
+                            <input type="range" id="recognition-threshold" min="0.3" max="0.9" step="0.1" value="0.6">
+                            <span class="range-value">0.6</span>
+                        </div>
+                        <div class="setting-item">
+                            <label for="min-quality-score">Min Quality Score:</label>
+                            <input type="range" id="min-quality-score" min="0.1" max="0.9" step="0.1" value="0.4">
+                            <span class="range-value">0.4</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Capture Settings</h4>
+                        <div class="setting-item">
+                            <label for="capture-frames">Frames per Person:</label>
+                            <input type="number" id="capture-frames" min="1" max="10" value="5">
+                        </div>
+                        <div class="setting-item">
+                            <label for="capture-interval">Capture Interval (s):</label>
+                            <input type="number" id="capture-interval" min="0.1" max="2" step="0.1" value="0.2">
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button id="save-settings-btn" class="btn btn-success">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                    <button id="reset-settings-btn" class="btn btn-warning">
+                        <i class="fas fa-undo"></i> Reset to Defaults
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modal-photo" src="" alt="Photo">
+            <div class="modal-info">
+                <h3 id="modal-photo-id"></h3>
+                <p><strong>Quality Score:</strong> <span id="modal-quality"></span></p>
+                <p><strong>Captured:</strong> <span id="modal-timestamp"></span></p>
+                <p><strong>Display Count:</strong> <span id="modal-display-count"></span></p>
+                <div class="modal-actions">
+                    <button id="trigger-display-btn" class="btn btn-primary">
+                        <i class="fas fa-tv"></i> Trigger Display
+                    </button>
+                    <button id="download-photo-btn" class="btn btn-success">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/control.js"></script>
+</body>
+</html>
