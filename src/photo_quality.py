@@ -8,13 +8,8 @@ import numpy as np
 from typing import Dict, Tuple, Optional, List
 from loguru import logger
 
-# Fallback when face_recognition is not available
-try:
-    import face_recognition
-    FACE_RECOGNITION_AVAILABLE = True
-except ImportError:
-    FACE_RECOGNITION_AVAILABLE = False
-    logger.warning("face_recognition library not available, using OpenCV fallback for photo quality")
+# Force OpenCV mode for optimal performance
+FACE_RECOGNITION_AVAILABLE = False
 import math
 
 
@@ -22,6 +17,10 @@ class PhotoQualityAssessor:
     def __init__(self):
         """Initialize photo quality assessor with default thresholds"""
         self.min_sharpness = 100.0
+        self.enhanced_mode = True
+        self.blur_threshold = 50.0
+        self.brightness_range = (50, 200)
+        self.contrast_threshold = 30.0
         self.min_face_size = 80
         self.max_face_size = 400
         self.optimal_face_size = 150

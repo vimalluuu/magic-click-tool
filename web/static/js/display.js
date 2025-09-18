@@ -396,3 +396,118 @@ document.addEventListener('visibilitychange', () => {
         }
     }
 });
+
+
+// Enhanced Magic Click Tool JavaScript
+class MagicEnhancer {
+    constructor() {
+        this.particleCount = 0;
+        this.maxParticles = 30;
+        this.init();
+    }
+    
+    init() {
+        this.createParticleContainer();
+        this.enhancePhotoDisplay();
+    }
+    
+    createParticleContainer() {
+        if (!document.querySelector('.magic-particles')) {
+            const container = document.createElement('div');
+            container.className = 'magic-particles';
+            document.body.appendChild(container);
+        }
+    }
+    
+    createParticle() {
+        if (this.particleCount >= this.maxParticles) return;
+        
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        
+        const container = document.querySelector('.magic-particles');
+        container.appendChild(particle);
+        this.particleCount++;
+        
+        setTimeout(() => {
+            if (particle.parentNode) {
+                particle.parentNode.removeChild(particle);
+                this.particleCount--;
+            }
+        }, 5000);
+    }
+    
+    enhancePhotoDisplay() {
+        // Override the original displayPhoto function
+        const originalDisplayPhoto = window.displayPhoto;
+        window.displayPhoto = (photoData) => {
+            // Add enhanced class
+            const photoContainer = document.querySelector('.photo-container');
+            const messageElement = document.querySelector('.surprise-message');
+            
+            if (photoContainer) {
+                photoContainer.classList.add('enhanced');
+            }
+            if (messageElement) {
+                messageElement.classList.add('enhanced');
+            }
+            
+            // Create particle burst
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => this.createParticle(), i * 100);
+            }
+            
+            // Call original function
+            if (originalDisplayPhoto) {
+                originalDisplayPhoto(photoData);
+            }
+            
+            // Add sound effect (if available)
+            this.playMagicSound();
+        };
+    }
+    
+    playMagicSound() {
+        // Create a simple audio context for a magical sound
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.5);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        } catch (e) {
+            console.log('Audio not available, but visual effects are working!');
+        }
+    }
+}
+
+// Initialize enhanced features when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    window.magicEnhancer = new MagicEnhancer();
+    console.log('🎭✨ Magic Click Tool Enhanced Edition Loaded! ✨🎭');
+});
+
+// Enhanced theme switching
+function switchToEnhancedTheme(themeName) {
+    document.body.className = `theme-${themeName} enhanced`;
+    
+    // Create celebration particles
+    if (window.magicEnhancer) {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => window.magicEnhancer.createParticle(), i * 50);
+        }
+    }
+}

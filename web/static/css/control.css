@@ -477,3 +477,50 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Enhanced Control Panel Styles */
+.enhanced-button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.enhanced-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(45deg, #764ba2, #667eea);
+}
+
+.stats-card.enhanced {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2); }
+    50% { box-shadow: 0 8px 35px rgba(102, 126, 234, 0.4); }
+}
+
+.camera-preview.enhanced {
+    border: 3px solid transparent;
+    border-radius: 15px;
+    background: linear-gradient(45deg, #667eea, #764ba2) padding-box,
+                linear-gradient(45deg, #667eea, #764ba2) border-box;
+    animation: borderGlow 2s linear infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}

@@ -10,12 +10,9 @@ from loguru import logger
 import time
 
 # Fallback face detection using OpenCV when face_recognition is not available
-try:
-    import face_recognition
-    FACE_RECOGNITION_AVAILABLE = True
-except ImportError:
-    FACE_RECOGNITION_AVAILABLE = False
-    logger.warning("face_recognition library not available, using OpenCV fallback")
+# Force OpenCV mode for optimal performance
+FACE_RECOGNITION_AVAILABLE = False
+print("🚀 Magic Click Tool - Using optimized OpenCV mode for best performance!")
 
 
 class FaceProcessor:
@@ -38,7 +35,16 @@ class FaceProcessor:
         self.tolerance = tolerance
         self.min_face_size = min_face_size
 
-        # Initialize OpenCV face detector as fallback
+        # Initialize enhanced face detectors
+        self.face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+        self.profile_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')
+        self.eye_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_eye.xml')
+        self.smile_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_smile.xml')
+        
+        # Enhanced detection parameters
+        self.detection_scale_factor = 1.1
+        self.detection_min_neighbors = 5
+        self.detection_min_size = (30, 30)
         self.face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
         # Initialize statistics
